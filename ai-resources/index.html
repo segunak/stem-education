@@ -7,14 +7,20 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>AI & Your Tech Career | Segun Akinyemi</title>
     <meta name="description" content="A practical, continuously updated guide on navigating a tech career in the age of AI. Answers to questions, learning resources, relevant tools, candid advice, and more.">
+    <meta name="theme-color" id="meta-theme-color" content="#eeeeee">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        try {
+            if (localStorage.getItem('userSetTheme') && localStorage.getItem('theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.getElementById('meta-theme-color').setAttribute('content', '#141010');
+            }
+        } catch (e) {}
+    </script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
@@ -25,9 +31,6 @@
         <div class="container">
             <div class="logo">
                 <a href="#top"><span>AI</span> &amp; Your Tech Career</a>
-            </div>
-            <div class="hamburger">
-                <i class="fas fa-bars"></i>
             </div>
             <nav>
                 <ul>
@@ -43,6 +46,14 @@
                     <li><a href="#connect">Connect</a></li>
                 </ul>
             </nav>
+            <div class="header-actions">
+                <button id="theme-switcher" class="theme-switcher" type="button" aria-label="Switch between light and dark theme" title="Switch theme">
+                    <i class="fas fa-fw fa-adjust" aria-hidden="true"></i>
+                </button>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -719,10 +730,24 @@
             <div class="tools-grid">
 
                 <div class="tool-card">
+                    <div class="card-icon"><i class="fas fa-code"></i></div>
+                    <h4>VS Code</h4>
+                    <p>The IDE, made by Microsoft. <a href="https://survey.stackoverflow.co/2025/technology/#2-dev-id-es">Nearly everyone uses it</a>. AI stuff built in via GitHub Copilot, which Microsoft also owns. Great place to use as a hub for all your development needs.</p>
+                    <a href="https://code.visualstudio.com/" target="_blank" class="resource-link">Get VS Code</a>
+                </div>
+
+                <div class="tool-card">
                     <div class="card-icon"><i class="fas fa-robot"></i></div>
                     <h4>GitHub Copilot</h4>
                     <p>It's built into VS Code and GitHub. It works across <a href="https://segunakinyemi.com/blog/github-copilot-surface-areas/">many surface areas</a>: <a href="https://code.visualstudio.com/docs/copilot/overview">VS Code Chat</a>, <a href="https://github.com/copilot">Web Chat</a>, <a href="https://github.com/features/copilot/cli">CLI</a>, <a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/agents/coding-agent/about-coding-agent">Cloud Agents</a>, and <a href="https://docs.github.com/en/copilot/get-started/features">more</a>. If you're a student, <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students">you can get GitHub Copilot for free</a>.</p>
                     <a href="https://github.com/features/copilot" target="_blank" class="resource-link">Try Copilot</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h4>OpenCode</h4>
+                    <p><a href="https://github.com/anomalyco/opencode">Open-source</a> AI coding agent that is free for everyone. Start with its <a href="https://opencode.ai/docs/console/models/#free-models">built-in free models</a> (rate limits apply) or connect your free student GitHub Copilot account. Use the <a href="https://opencode.ai/desktop">desktop app</a> or <a href="https://opencode.ai/terminal">terminal CLI</a>.</p>
+                    <a href="https://opencode.ai/" target="_blank" class="resource-link">Try OpenCode</a>
                 </div>
 
                 <div class="tool-card">
@@ -739,26 +764,11 @@
                     <a href="https://openai.com/codex/" target="_blank" class="resource-link">Try Codex</a>
                 </div>
 
-     
-                <div class="tool-card">
-                    <div class="card-icon"><i class="fas fa-code"></i></div>
-                    <h4>VS Code</h4>
-                    <p>The IDE, made by Microsoft. <a href="https://survey.stackoverflow.co/2025/technology/#2-dev-id-es">Nearly everyone uses it</a>. AI stuff built in via GitHub Copilot, which Microsoft also owns. Great place to use as a hub for all your development needs.</p>
-                    <a href="https://code.visualstudio.com/" target="_blank" class="resource-link">Get VS Code</a>
-                </div>
-
                 <div class="tool-card">
                     <div class="card-icon"><i class="fab fa-google"></i></div>
                     <h4>Google Antigravity</h4>
                     <p>Google's AI coding platform. Use the <a href="https://antigravity.google/product/antigravity-ide">Antigravity IDE</a> to work in a visual editor or <a href="https://antigravity.google/docs/cli/overview">Antigravity CLI</a> to work in your terminal.</p>
                     <a href="https://antigravity.google/" target="_blank" class="resource-link">Try Antigravity</a>
-                </div>
-
-                <div class="tool-card">
-                    <div class="card-icon"><i class="fas fa-arrow-pointer"></i></div>
-                    <h4>Cursor</h4>
-                    <p>Similar to Antigravity, but Cursor came first. Use the <a href="https://cursor.com/download">Cursor IDE</a> to work in a visual editor or <a href="https://cursor.com/cli">Cursor CLI</a> to work in your terminal.</p>
-                    <a href="https://cursor.com/" target="_blank" class="resource-link">Try Cursor</a>
                 </div>
 
             </div>

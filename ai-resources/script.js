@@ -3,6 +3,57 @@ const hamburger = document.querySelector('.hamburger');
 const nav = document.querySelector('nav');
 const backToTopButton = document.getElementById('back-to-top');
 const header = document.querySelector('header');
+const themeSwitcher = document.getElementById('theme-switcher');
+const metaThemeColor = document.getElementById('meta-theme-color');
+
+// Sync theme with segunakinyemi.com localStorage keys
+function applyTheme(desiredTheme) {
+    const isDark = desiredTheme === 'dark';
+    if (isDark) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+        document.documentElement.removeAttribute('data-theme');
+    }
+    if (metaThemeColor) {
+        metaThemeColor.setAttribute('content', isDark ? '#141010' : '#eeeeee');
+    }
+    if (themeSwitcher) {
+        themeSwitcher.setAttribute('aria-pressed', String(isDark));
+    }
+}
+
+function initTheme() {
+    try {
+        const savedTheme = localStorage.getItem('theme');
+        const userSetTheme = localStorage.getItem('userSetTheme');
+        if (userSetTheme && (savedTheme === 'light' || savedTheme === 'dark')) {
+            applyTheme(savedTheme);
+        } else {
+            applyTheme('light');
+        }
+    } catch (e) {
+        applyTheme('light');
+    }
+}
+
+initTheme();
+
+if (themeSwitcher) {
+    themeSwitcher.addEventListener('click', () => {
+        const nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        try {
+            localStorage.setItem('userSetTheme', 'true');
+            localStorage.setItem('theme', nextTheme);
+        } catch (e) {}
+    });
+}
+
+window.addEventListener('storage', event => {
+    if (event.key === 'theme' || event.key === 'userSetTheme') {
+        initTheme();
+    }
+});
 
 // Mobile menu toggle
 if (hamburger) {
