@@ -1027,6 +1027,13 @@ section {
     padding: 24px;
 }
 
+.university-curricula {
+    max-width: 860px;
+    margin: 0 auto 24px;
+    text-align: left;
+}
+
+.link-group h3,
 .link-group h4 {
     font-size: 1.05rem;
     font-weight: 700;
